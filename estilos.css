@@ -1,0 +1,159 @@
+:root {
+    --fondo: #ffffff;
+    --texto: #111827;
+}
+
+/* Tipografia global */
+* {
+    box-sizing: border-box;
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+body {
+    margin: 0;
+    background: var(--fondo);
+    color: var(--texto);
+}
+
+.tarjeta {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    overflow: hidden;
+
+    /* 🔹 Fons animat */
+    background: linear-gradient(45deg, #ff0000, #ffae00, #ff0095);
+    background-size: 400% 400%;
+    animation: movimentFons 10s ease infinite;
+}
+.tarjeta::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+        radial-gradient(rgba(255,255,255,0.05) 1px, transparent 1px),
+        radial-gradient(rgba(0,0,0,0.05) 1px, transparent 1px);
+    background-size: 3px 3px, 4px 4px;  /* combinació de dos patrons per més realisme */
+    mix-blend-mode: overlay;            /* barreja subtil amb el fons */
+    opacity: 4;                      /* intensitat del gra */
+}
+
+/* 🔹 Animació del degradat (ja la tens, però l’incloc per completitud) */
+@keyframes movimentFons {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+/* 🔹 Animació del degradat */
+@keyframes movimentFons {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+
+/* Títol principal */
+h1 {
+    text-align: center;
+    font-size: 4em;
+    margin: 0.5em auto 0.2em auto;
+}
+
+/* Subtítol sota el títol */
+.subtitol {
+    text-align: center;
+    font-size: 1.25rem;
+    margin-bottom: 1.2rem;
+    color: #ffffffcc;
+}
+
+/* Barra de botons */
+#barra-controles {
+    display: flex;
+    gap: .5rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    margin-top: 3rem; /* 🔹 abans era 0 o petit — ara més espai per baixar-los */
+    margin-bottom: 2rem; /* una mica més d’espai abans del canvas */
+}
+
+/* Botons */
+button {
+    padding: 0.9rem 1.5rem;              /* 🔹 Més grans i còmodes */
+    border-radius: 12px;                 /* 🔹 Cantonades més arrodonides */
+    border: none;                        /* 🔹 Sense vora grisa */
+    background: #ffffff;                 /* 🔹 Fons blanc net */
+    color: #111827;                      /* 🔹 Text fosc per contrast */
+    font-size: 1.1rem;                   /* 🔹 Lleugerament més gran */
+    font-weight: 600;                    /* 🔹 Text més contundent */
+    cursor: pointer;                     /* 🔹 Cursor mà */
+    transition: all 0.25s ease;          /* 🔹 Suavitat en hover */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15); /* 🔹 Ombra lleugera */
+}
+
+/* Efecte al passar el ratolí */
+button:hover {
+    background: #f4f4f4;                 /* 🔹 Canvia lleugerament el to */
+    transform: translateY(-2px);         /* 🔹 Efecte d’elevació */
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.25);
+}
+
+/* Efecte quan es prem */
+button:active {
+    transform: translateY(0);
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
+}
+
+
+/* Contenidor del canvas */
+#contenedor-p5 {
+    width: 100%;
+    margin: 0; /* elimina qualsevol marge lateral */
+    padding: 0; /* elimina padding per centrar */
+    display: flex;
+    justify-content: center;
+}
+
+/* Peu de pàgina (nou) */
+footer {
+    text-align: center;
+    color: #fff;
+    font-size: 1rem;
+    margin-top: auto;
+    padding: 1rem 0;
+    background: rgba(0, 0, 0, 0.1);
+    width: 100%;
+}
+#explicacio-tecles {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 0.5rem 1rem;
+    color: #ffffff;
+    font-size: 0.9rem;
+    text-align: center;
+    margin: 1rem auto;
+    max-width: 600px;
+}
+
+#explicacio-tecles strong {
+    background: rgba(255,255,255,0.2);
+    padding: 0.2rem 0.4rem;
+    border-radius: 4px;
+}
